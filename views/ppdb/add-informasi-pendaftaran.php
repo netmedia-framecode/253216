@@ -1,0 +1,58 @@
+<?php require_once("../../controller/ppdb.php");
+$_SESSION["project_sma_st_maximilianus_kolbe"]["name_page"] = "Tambah Informasi Pendaftaran";
+require_once("../../templates/views_top.php"); ?>
+
+<div class="nxl-content">
+
+  <!-- [ page-header ] start -->
+  <div class="page-header">
+    <div class="page-header-left d-flex align-items-center">
+      <div class="page-header-title">
+        <h5 class="m-b-10"><?= $_SESSION["project_sma_st_maximilianus_kolbe"]["name_page"] ?></h5>
+      </div>
+      <ul class="breadcrumb">
+        <li class="breadcrumb-item">PPDB</li>
+        <li class="breadcrumb-item">Informasi Pendaftaran</li>
+        <li class="breadcrumb-item"><?= $_SESSION["project_sma_st_maximilianus_kolbe"]["name_page"] ?></li>
+      </ul>
+    </div>
+  </div>
+  <!-- [ page-header ] end -->
+
+  <!-- [ Main Content ] start -->
+  <div class="main-content">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="card stretch stretch-full">
+          <div class="card-body">
+            <form action="" method="post">
+              <div class="mb-3">
+                <label for="tahun_ajaran" class="form-label">Tahun Ajaran</label>
+                <input type="text" name="tahun_ajaran" class="form-control" id="tahun_ajaran" placeholder="Contoh: 2026/2027" required>
+              </div>
+              <div class="mb-3">
+                <label for="syarat_daftar" class="form-label">Syarat Daftar</label>
+                <textarea name="syarat_daftar" class="form-control" id="syarat_daftar" rows="8" placeholder="Masukkan syarat pendaftaran" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="status_buka" class="form-label">Status Pendaftaran</label>
+                <select name="status_buka" id="status_buka" class="form-select" required>
+                  <option value="Tutup">Tutup</option>
+                  <option value="Buka">Buka</option>
+                </select>
+              </div>
+              <div class="mb-3 hstack gap-2 justify-content-left">
+                <a href="informasi-pendaftaran" class="btn btn-success">Kembali</a>
+                <button type="submit" name="add_informasi_pendaftaran" class="btn btn-primary">Tambah</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- [ Main Content ] end -->
+
+</div>
+
+<?php require_once("../../templates/views_bottom.php") ?>
