@@ -30,6 +30,7 @@ $titles = [
   "struktur-organisasi" => "Struktur Organisasi",
   "fasilitas" => "Fasilitas",
   "informasi-akademik" => "Informasi Akademik",
+  "kalender-akademik" => "Kalender Akademik",
   "daftar-guru" => "Daftar Guru",
   "ekstrakurikuler" => "Ekstrakurikuler",
   "prestasi" => "Prestasi",
@@ -192,6 +193,8 @@ $visitor_name = !empty($data_utilities["name_web"]) ? $data_utilities["name_web"
             <?php } ?>
           </div>
         </div>
+      <?php } else if ($page == "kalender-akademik") {
+        require __DIR__ . "/sections/visitor_kalender.php"; ?>
       <?php } else if ($page == "daftar-guru") {
         $rows = public_rows(mysqli_query($conn, "SELECT * FROM data_guru ORDER BY nama_guru ASC")); ?>
         <div>

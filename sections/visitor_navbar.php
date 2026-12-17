@@ -34,6 +34,7 @@
           </button>
           <div class="nav-dropdown invisible absolute left-0 top-full w-64 translate-y-3 rounded-2xl border border-slate-100 bg-white p-3 opacity-0 shadow-soft transition">
             <a href="<?= $baseURL ?>visitor-page.php?p=informasi-akademik" class="block rounded-xl px-4 py-3 hover:bg-slate-50">Informasi Akademik</a>
+            <a href="<?= $baseURL ?>visitor-page.php?p=kalender-akademik" class="block rounded-xl px-4 py-3 hover:bg-slate-50">Kalender Akademik</a>
             <a href="<?= $baseURL ?>visitor-page.php?p=daftar-guru" class="block rounded-xl px-4 py-3 hover:bg-slate-50">Daftar Guru</a>
             <a href="<?= $baseURL ?>visitor-page.php?p=ekstrakurikuler" class="block rounded-xl px-4 py-3 hover:bg-slate-50">Ekstrakurikuler</a>
             <a href="<?= $baseURL ?>visitor-page.php?p=prestasi" class="block rounded-xl px-4 py-3 hover:bg-slate-50">Prestasi</a>
@@ -92,6 +93,7 @@
           <div class="font-bold">Akademik</div>
           <div class="mt-2 grid gap-2 pl-4 text-slate-600">
             <a href="<?= $baseURL ?>visitor-page.php?p=informasi-akademik">Informasi Akademik</a>
+            <a href="<?= $baseURL ?>visitor-page.php?p=kalender-akademik">Kalender Akademik</a>
             <a href="<?= $baseURL ?>visitor-page.php?p=daftar-guru">Daftar Guru</a>
             <a href="<?= $baseURL ?>visitor-page.php?p=ekstrakurikuler">Ekstrakurikuler</a>
             <a href="<?= $baseURL ?>visitor-page.php?p=prestasi">Prestasi</a>

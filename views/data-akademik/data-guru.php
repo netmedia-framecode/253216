@@ -1,5 +1,6 @@
 <?php require_once("../../controller/data-akademik.php");
 $_SESSION["project_sma_st_maximilianus_kolbe"]["name_page"] = "Data Guru";
+$canViewTeachingSchedule = canAction('view', 'data-akademik/data-guru');
 require_once("../../templates/views_top.php"); ?>
 
 <div class="nxl-content">
@@ -74,7 +75,12 @@ require_once("../../templates/views_top.php"); ?>
                       <td><?= !empty($data["nip"]) ? htmlspecialchars($data["nip"]) : "-" ?></td>
                       <td><?= htmlspecialchars($data["mata_pelajaran"]) ?></td>
                       <td>
-                        <div class="hstack gap-2 justify-content-center">
+                        <div class="hstack flex-wrap gap-2 justify-content-center">
+                          <?php if ($canViewTeachingSchedule) { ?>
+                            <a href="jadwal-mengajar?p=<?= (int) $data['id_guru'] ?>" class="btn btn-outline-primary btn-sm text-nowrap" aria-label="Jadwal Mengajar <?= htmlspecialchars($data['nama_guru']) ?>">
+                              <i class="bi bi-calendar-week me-1" aria-hidden="true"></i> Jadwal Mengajar
+                            </a>
+                          <?php } ?>
                           <?php if (canAction('edit')) { ?>
                             <a href="edit-data-guru?p=<?= $data['id_guru'] ?>" class="btn btn-warning btn-sm">
                               <i class="bi bi-pencil-square"></i>
