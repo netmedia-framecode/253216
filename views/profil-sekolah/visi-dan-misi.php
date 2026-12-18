@@ -1,6 +1,56 @@
 <?php require_once("../../controller/profil-sekolah.php");
 $_SESSION["project_sma_st_maximilianus_kolbe"]["name_page"] = "Visi dan Misi";
+
+$summarize = static function (?string $content, int $limit): string {
+  $text = richTextPlainText(richTextHtml($content));
+  return mb_strlen($text) > $limit ? rtrim(mb_substr($text, 0, $limit)) . '…' : $text;
+};
+
 require_once("../../templates/views_top.php"); ?>
+
+<style>
+  .visi-misi-table {
+    table-layout: fixed;
+  }
+
+  .visi-misi-table .number-column { width: 3.25rem; }
+  .visi-misi-table .action-column { width: 7rem; }
+
+  .table-responsive .visi-misi-table tr > td {
+    padding: .625rem .75rem;
+    white-space: normal;
+  }
+
+  .visi-misi-table .text-preview {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .visi-misi-table .row-actions .btn { padding: .35rem .6rem; }
+
+  @media (max-width: 575.98px) {
+    .visi-misi-table .number-column { width: 2.5rem; }
+    .visi-misi-table .action-column { width: 3.5rem; }
+    .table-responsive .visi-misi-table tr > td { padding-inline: .4rem; }
+    .visi-misi-table .row-actions { flex-direction: column; }
+    .visi-misi-table-wrap .dataTables_filter label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      white-space: normal;
+    }
+    .visi-misi-table-wrap .dataTables_filter input {
+      min-width: 0;
+      max-width: 11rem;
+      margin-left: 0;
+    }
+  }
+</style>
 
 <div class="nxl-content">
 
@@ -47,36 +97,37 @@ require_once("../../templates/views_top.php"); ?>
       <div class="col-lg-12">
         <div class="card stretch stretch-full">
           <div class="card-body p-0">
-            <div class="table-responsive">
-              <table class="table table-hover" id="dataTable">
+            <div class="table-responsive visi-misi-table-wrap">
+              <table class="table table-hover visi-misi-table" id="dataTable" style="width: 100%" data-auto-width="false">
+                <colgroup>
+                  <col class="number-column">
+                  <col>
+                  <col>
+                  <col class="action-column">
+                </colgroup>
                 <thead>
                   <tr>
                     <th class="text-center">#</th>
                     <th class="text-center">Visi</th>
                     <th class="text-center">Misi</th>
-                    <th class="text-center">Aksi</th>
+                    <th class="text-center" data-orderable="false">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <?php foreach ($views_visi_misi as $key => $data) {
-                    $teks_visi = strip_tags($data["teks_visi"]);
-                    $teks_misi = strip_tags($data["teks_misi"]);
-                    $ringkasan_visi = strlen($teks_visi) > 120 ? substr($teks_visi, 0, 120) . "..." : $teks_visi;
-                    $ringkasan_misi = strlen($teks_misi) > 160 ? substr($teks_misi, 0, 160) . "..." : $teks_misi;
-                  ?>
+                  <?php foreach ($views_visi_misi as $key => $data) { ?>
                     <tr class="single-item">
                       <td class="text-center"><?= $key + 1 ?></td>
-                      <td><?= nl2br(htmlspecialchars($ringkasan_visi)) ?></td>
-                      <td><?= nl2br(htmlspecialchars($ringkasan_misi)) ?></td>
+                      <td><div class="text-preview"><?= htmlspecialchars($summarize($data['teks_visi'], 120)) ?></div></td>
+                      <td><div class="text-preview"><?= htmlspecialchars($summarize($data['teks_misi'], 160)) ?></div></td>
                       <td>
-                        <div class="hstack gap-2 justify-content-center">
+                        <div class="row-actions hstack gap-2 justify-content-center">
                           <?php if (canAction('edit')) { ?>
-                            <a href="edit-visi-dan-misi?p=<?= $data['id_visi_misi'] ?>" class="btn btn-warning btn-sm">
+                            <a href="edit-visi-dan-misi?p=<?= $data['id_visi_misi'] ?>" class="btn btn-warning btn-sm" aria-label="Ubah visi dan misi">
                               <i class="bi bi-pencil-square"></i>
                             </a>
                           <?php } ?>
                           <?php if (canAction('delete')) { ?>
-                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteVisiMisiModal<?= $data['id_visi_misi'] ?>">
+                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteVisiMisiModal<?= $data['id_visi_misi'] ?>" aria-label="Hapus visi dan misi">
                               <i class="bi bi-trash"></i>
                             </button>
 

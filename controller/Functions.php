@@ -1289,20 +1289,23 @@ if (isset($_SESSION["project_sma_st_maximilianus_kolbe"]["users"])) {
 
   function visi_misi($conn, $data, $action)
   {
-    if ($action == "insert") {
-      $sql = "INSERT INTO visi_misi(teks_visi, teks_misi) VALUES('$data[teks_visi]', '$data[teks_misi]')";
+    if ($action === "insert") {
+      $statement = $conn->prepare("INSERT INTO visi_misi (teks_visi, teks_misi) VALUES (?, ?)");
+      $statement->bind_param("ss", $data["teks_visi"], $data["teks_misi"]);
+    } elseif ($action === "update") {
+      $statement = $conn->prepare("UPDATE visi_misi SET teks_visi = ?, teks_misi = ? WHERE id_visi_misi = ?");
+      $statement->bind_param("ssi", $data["teks_visi"], $data["teks_misi"], $data["id_visi_misi"]);
+    } elseif ($action === "delete") {
+      $statement = $conn->prepare("DELETE FROM visi_misi WHERE id_visi_misi = ?");
+      $statement->bind_param("i", $data["id_visi_misi"]);
+    } else {
+      return 0;
     }
 
-    if ($action == "update") {
-      $sql = "UPDATE visi_misi SET teks_visi='$data[teks_visi]', teks_misi='$data[teks_misi]' WHERE id_visi_misi='$data[id_visi_misi]'";
-    }
-
-    if ($action == "delete") {
-      $sql = "DELETE FROM visi_misi WHERE id_visi_misi='$data[id_visi_misi]'";
-    }
-
-    mysqli_query($conn, $sql);
-    return mysqli_affected_rows($conn);
+    $statement->execute();
+    $affectedRows = $statement->affected_rows;
+    $statement->close();
+    return $affectedRows;
   }
 
   function struktur_organisasi($conn, $data, $action)
@@ -1866,20 +1869,23 @@ if (isset($_SESSION["project_sma_st_maximilianus_kolbe"]["users"])) {
 
   function informasi_pendaftaran($conn, $data, $action)
   {
-    if ($action == "insert") {
-      $sql = "INSERT INTO informasi_pendaftaran(syarat_daftar, tahun_ajaran, status_buka) VALUES('$data[syarat_daftar]', '$data[tahun_ajaran]', '$data[status_buka]')";
+    if ($action === "insert") {
+      $statement = $conn->prepare("INSERT INTO informasi_pendaftaran (syarat_daftar, tahun_ajaran, status_buka) VALUES (?, ?, ?)");
+      $statement->bind_param("sss", $data["syarat_daftar"], $data["tahun_ajaran"], $data["status_buka"]);
+    } elseif ($action === "update") {
+      $statement = $conn->prepare("UPDATE informasi_pendaftaran SET syarat_daftar = ?, tahun_ajaran = ?, status_buka = ? WHERE id_info_ppdb = ?");
+      $statement->bind_param("sssi", $data["syarat_daftar"], $data["tahun_ajaran"], $data["status_buka"], $data["id_info_ppdb"]);
+    } elseif ($action === "delete") {
+      $statement = $conn->prepare("DELETE FROM informasi_pendaftaran WHERE id_info_ppdb = ?");
+      $statement->bind_param("i", $data["id_info_ppdb"]);
+    } else {
+      return 0;
     }
 
-    if ($action == "update") {
-      $sql = "UPDATE informasi_pendaftaran SET syarat_daftar='$data[syarat_daftar]', tahun_ajaran='$data[tahun_ajaran]', status_buka='$data[status_buka]' WHERE id_info_ppdb='$data[id_info_ppdb]'";
-    }
-
-    if ($action == "delete") {
-      $sql = "DELETE FROM informasi_pendaftaran WHERE id_info_ppdb='$data[id_info_ppdb]'";
-    }
-
-    mysqli_query($conn, $sql);
-    return mysqli_affected_rows($conn);
+    $statement->execute();
+    $affectedRows = $statement->affected_rows;
+    $statement->close();
+    return $affectedRows;
   }
 
   function jadwal_ppdb($conn, $data, $action)

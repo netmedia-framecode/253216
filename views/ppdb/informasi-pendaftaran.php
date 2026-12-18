@@ -63,7 +63,8 @@ require_once("../../templates/views_top.php"); ?>
                     <tr class="single-item">
                       <td class="text-center"><?= $key + 1 ?></td>
                       <td class="text-center"><?= htmlspecialchars($data["tahun_ajaran"]) ?></td>
-                      <td><?= nl2br(htmlspecialchars(substr($data["syarat_daftar"], 0, 180))) ?><?= strlen($data["syarat_daftar"]) > 180 ? "..." : "" ?></td>
+                      <?php $requirementsPreview = richTextPlainText(richTextHtml($data["syarat_daftar"])); ?>
+                      <td class="text-wrap" style="overflow-wrap: anywhere"><?= nl2br(htmlspecialchars(mb_strimwidth($requirementsPreview, 0, 180, "…"))) ?></td>
                       <td class="text-center">
                         <?php if ($data["status_buka"] == "Buka") { ?>
                           <span class="badge bg-soft-success text-success">Buka</span>

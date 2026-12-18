@@ -52,5 +52,34 @@
       visibility: visible;
       transform: translateY(0);
     }
+
+    .visitor-rich-text { overflow-wrap: anywhere; }
+
+    .visitor-rich-text > * + * { margin-top: .85em; }
+
+    .visitor-rich-text h3,
+    .visitor-rich-text h4 {
+      color: #10233f;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .visitor-rich-text h3 { font-size: 1.25em; }
+    .visitor-rich-text h4 { font-size: 1.1em; }
+
+    .visitor-rich-text ol,
+    .visitor-rich-text ul { padding-inline-start: 1.6em; }
+
+    .visitor-rich-text ol { list-style: decimal outside; }
+    .visitor-rich-text ul { list-style: disc outside; }
+    .visitor-rich-text li + li { margin-top: .5em; }
+
+    .visitor-rich-text li > ol,
+    .visitor-rich-text li > ul { margin-top: .4em; }
+
+    .visitor-rich-text blockquote {
+      border-inline-start: 3px solid #d9a441;
+      padding-inline-start: 1em;
+    }
   </style>
 </head>

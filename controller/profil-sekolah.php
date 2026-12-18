@@ -4,6 +4,7 @@ require_once("../../config/Base.php");
 require_once("../../config/Auth.php");
 require_once("../../config/Alert.php");
 require_once("../../views/profil-sekolah/redirect.php");
+require_once __DIR__ . "/rich-text.php";
 
 $select_sejarah = "SELECT * FROM sejarah ORDER BY id_sejarah DESC";
 $views_sejarah = mysqli_query($conn, $select_sejarah);
@@ -58,29 +59,40 @@ if (isset($_POST["delete_sejarah"])) {
   }
 }
 
-if (isset($_POST["add_visi_misi"])) {
-  $validated_post = array_map(function ($value) use ($conn) {
-    return valid($conn, $value);
-  }, $_POST);
-  if (visi_misi($conn, $validated_post, $action = "insert") > 0) {
-    $message = "Data visi dan misi berhasil ditambahkan.";
-    $message_type = "success";
-    alert($message, $message_type);
-    header("Location: visi-dan-misi");
-    exit();
+if (isset($_POST["add_visi_misi"]) || isset($_POST["edit_visi_misi"])) {
+  $isEdit = isset($_POST["edit_visi_misi"]);
+  if (!canAction($isEdit ? 'edit' : 'create', 'profil-sekolah/visi-dan-misi')) {
+    http_response_code(403);
+    exit('Anda tidak memiliki izin untuk menyimpan visi dan misi.');
   }
-}
 
-if (isset($_POST["edit_visi_misi"])) {
-  $validated_post = array_map(function ($value) use ($conn) {
-    return valid($conn, $value);
-  }, $_POST);
-  if (visi_misi($conn, $validated_post, $action = "update") > 0) {
-    $message = "Data visi dan misi berhasil diubah.";
-    $message_type = "success";
-    alert($message, $message_type);
-    header("Location: visi-dan-misi");
-    exit();
+  $visiMisiForm = [];
+  foreach (['teks_visi', 'teks_misi'] as $field) {
+    $value = $_POST[$field] ?? '';
+    $html = cleanRichTextHtml(is_string($value) ? trim($value) : '');
+    $visiMisiForm[$field] = RICH_TEXT_HTML_MARKER . $html;
+
+    if (richTextPlainText($html) === '') {
+      $visiMisiFormError = 'Visi dan misi wajib diisi.';
+    } elseif (strlen($visiMisiForm[$field]) > 65535) {
+      $visiMisiFormError = 'Teks visi atau misi terlalu panjang.';
+    }
+  }
+
+  if (!isset($visiMisiFormError)) {
+    if ($isEdit) {
+      $id = filter_var($_POST['id_visi_misi'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+      if ($id === false) {
+        http_response_code(400);
+        exit('ID visi dan misi tidak valid.');
+      }
+      $visiMisiForm['id_visi_misi'] = $id;
+    }
+
+    visi_misi($conn, $visiMisiForm, $isEdit ? "update" : "insert");
+    alert($isEdit ? 'Data visi dan misi berhasil diubah.' : 'Data visi dan misi berhasil ditambahkan.', 'success');
+    header('Location: visi-dan-misi');
+    exit;
   }
 }
 

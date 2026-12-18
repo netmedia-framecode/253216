@@ -1,5 +1,6 @@
 <?php
 require_once("config/Base.php");
+require_once __DIR__ . "/controller/rich-text.php";
 
 function public_rows($query)
 {
@@ -111,11 +112,11 @@ $visitor_name = !empty($data_utilities["name_web"]) ? $data_utilities["name_web"
           <div class="grid gap-6">
             <div class="rounded-3xl bg-white p-8 shadow-soft">
               <div class="mb-4 inline-flex rounded-full bg-kolbe-cream px-4 py-2 text-sm font-bold text-kolbe-navy">Visi</div>
-              <p class="text-lg leading-8 text-slate-700"><?= !empty($data["teks_visi"]) ? nl2br(htmlspecialchars($data["teks_visi"])) : "Visi belum ditambahkan." ?></p>
+              <div class="text-lg leading-8 text-slate-700 visitor-rich-text"><?= richTextHtml($data["teks_visi"] ?? null) ?: "Visi belum ditambahkan." ?></div>
             </div>
             <div class="rounded-3xl bg-white p-8 shadow-soft">
               <div class="mb-4 inline-flex rounded-full bg-kolbe-cream px-4 py-2 text-sm font-bold text-kolbe-navy">Misi</div>
-              <p class="leading-8 text-slate-700"><?= !empty($data["teks_misi"]) ? nl2br(htmlspecialchars($data["teks_misi"])) : "Misi belum ditambahkan." ?></p>
+              <div class="leading-8 text-slate-700 visitor-rich-text"><?= richTextHtml($data["teks_misi"] ?? null) ?: "Misi belum ditambahkan." ?></div>
             </div>
           </div>
         </div>
@@ -394,7 +395,7 @@ $visitor_name = !empty($data_utilities["name_web"]) ? $data_utilities["name_web"
                     </div>
                     <div class="mt-6 rounded-2xl bg-slate-50 p-5">
                       <h4 class="font-bold text-kolbe-navy">Syarat Pendaftaran</h4>
-                      <p class="mt-3 leading-7 text-slate-600"><?= nl2br(htmlspecialchars($row["syarat_daftar"])) ?></p>
+                      <div class="mt-3 leading-7 text-slate-600 visitor-rich-text"><?= richTextHtml($row["syarat_daftar"] ?? null) ?></div>
                     </div>
                   </article>
                 <?php } ?>

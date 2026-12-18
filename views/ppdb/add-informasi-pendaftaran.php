@@ -25,20 +25,20 @@ require_once("../../templates/views_top.php"); ?>
       <div class="col-lg-8">
         <div class="card stretch stretch-full">
           <div class="card-body">
-            <form action="" method="post">
+            <form method="post" data-rich-text-form>
+              <?php if (isset($registrationFormError)) { ?>
+                <div class="alert alert-danger" role="alert"><?= htmlspecialchars($registrationFormError) ?></div>
+              <?php } ?>
               <div class="mb-3">
                 <label for="tahun_ajaran" class="form-label">Tahun Ajaran</label>
-                <input type="text" name="tahun_ajaran" class="form-control" id="tahun_ajaran" placeholder="Contoh: 2026/2027" required>
+                <input type="text" name="tahun_ajaran" value="<?= htmlspecialchars($registrationForm["tahun_ajaran"] ?? "") ?>" class="form-control" id="tahun_ajaran" placeholder="Contoh: 2026/2027" required>
               </div>
-              <div class="mb-3">
-                <label for="syarat_daftar" class="form-label">Syarat Daftar</label>
-                <textarea name="syarat_daftar" class="form-control" id="syarat_daftar" rows="8" placeholder="Masukkan syarat pendaftaran" required></textarea>
-              </div>
+              <?php require __DIR__ . "/../../sections/syarat-pendaftaran-editor.php"; ?>
               <div class="mb-3">
                 <label for="status_buka" class="form-label">Status Pendaftaran</label>
                 <select name="status_buka" id="status_buka" class="form-select" required>
                   <option value="Tutup">Tutup</option>
-                  <option value="Buka">Buka</option>
+                  <option value="Buka" <?= ($registrationForm["status_buka"] ?? "") === "Buka" ? "selected" : "" ?>>Buka</option>
                 </select>
               </div>
               <div class="mb-3 hstack gap-2 justify-content-left">
